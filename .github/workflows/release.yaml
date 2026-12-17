@@ -20,6 +20,11 @@ jobs:
   oci:
     name: Publish OCI Charts
     runs-on: ubuntu-latest
+    services:
+      registry:
+        image: registry:3
+        ports:
+          - 5000:5000
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -78,8 +83,22 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
-      - name: Push OCI chart
+      - name: Push OCI charts and verify downloads
         run: |
+          set -euo pipefail
+          verify_dir=$(mktemp -d)
+          registry="ghcr.io/$GITHUB_REPOSITORY_OWNER/charts"
           for chart_package in .dist/*.tgz; do
-            helm push "$chart_package" oci://ghcr.io/${{ github.repository_owner }}/charts
+            metadata=$(helm show chart "$chart_package")
+            name=$(awk '/^name: / {print $2}' <<< "$metadata")
+            version=$(awk '/^version: / {print $2}' <<< "$metadata")
+            ref="$name:${version//+/_}"
+
+            # Helm tags by reading the just-uploaded manifest back by digest.
+            # Stage locally so GHCR receives the manifest directly by tag.
+            helm push "$chart_package" oci://localhost:5000/charts --plain-http
+            skopeo copy --preserve-digests --src-tls-verify=false \
+              "docker://localhost:5000/charts/$ref" "docker://$registry/$ref"
+            helm pull "oci://$registry/$name" --version "$version" --destination "$verify_dir"
+            cmp "$chart_package" "$verify_dir/${chart_package##*/}"
           done
