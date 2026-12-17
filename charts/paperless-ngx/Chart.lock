@@ -4,9 +4,9 @@ dependencies:
   version: 5.4.0
 - name: postgresql
   repository: https://charts.bitnami.com/bitnami
-  version: 18.12.32
+  version: 18.12.34
 - name: mariadb
   repository: https://charts.bitnami.com/bitnami
   version: 28.1.11
-digest: sha256:162251254df6490f1f226e43db6c688aafbcd2320f84b330d33d9078058883f3
-generated: "2026-12-09T11:47:50.761134961Z"
+digest: sha256:1aed9bf3e762973464cdc37bfd0b43717616743a20acf6bbd95e5bd43c745f26
+generated: "2026-12-17T07:34:19.724318054Z"
