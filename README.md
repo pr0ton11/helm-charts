@@ -6,10 +6,10 @@ Personal Helm chart repository for self-hosted applications with independently m
 
 | Chart | App Version | Notes |
 | --- | --- | --- |
-| [`blocky`](charts/blocky/README.md) | `v0.37.0` | DNS filtering with DNSSEC, DoH, and persistent query logs. |
-| `paperless-ngx` | `3.2.1` | Based on `gabe565/charts` `paperless-ngx` and kept values-compatible for existing deployments. |
-| [`forgejo`](charts/forgejo/README.md) | `17.0.1` | Based on upstream chart `17.3.2`, with stable application updates independent of its LTS default. |
-| `stalwart` | `v1.0.0` | Based on `kgrubb/stalwart-helm-chart` and kept values-compatible for existing deployments. |
+| [`blocky`](charts/blocky/README.md) | `v0.38.0` <!-- renovate: datasource=docker depName=spx01/blocky versioning=semver --> | DNS filtering with DNSSEC, DoH, and persistent query logs. |
+| `paperless-ngx` | `3.6.2` <!-- renovate: datasource=docker depName=ghcr.io/paperless-ngx/paperless-ngx versioning=semver --> | Based on `gabe565/charts` `paperless-ngx` and kept values-compatible for existing deployments. |
+| [`forgejo`](charts/forgejo/README.md) | `17.0.4` <!-- renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo versioning=semver --> | Based on upstream chart `17.3.2`, with stable application updates independent of its LTS default. |
+| `stalwart` | `v1.3.1` <!-- renovate: datasource=docker depName=stalwartlabs/stalwart --> | Based on `kgrubb/stalwart-helm-chart` and kept values-compatible for existing deployments. |
 
 ### Deprecated
 
@@ -46,6 +46,7 @@ For application updates, the Renovate PR should update:
 - the chart's `values.yaml` `image.tag` when the chart pins it there (Forgejo uses `appVersion` as its single default)
 - the chart's `Chart.yaml` `appVersion`
 - the chart's `Chart.yaml` chart `version`
+- the matching App Version in the table above, tracked by an inline Renovate comment
 
 The PR must pass the `Charts` CI check before merging into `main`.
 After merge, the release workflow packages the chart and pushes it to GitHub Container Registry.

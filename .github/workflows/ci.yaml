@@ -66,11 +66,11 @@ jobs:
       - name: Run Mediumauth chart tests
         run: charts/mediumauth/tests/template_test.sh
 
-      - name: Install Forgejo sync test dependencies
+      - name: Install Python test dependencies
         run: python3 -m pip install PyYAML
 
-      - name: Test Forgejo upstream sync
-        run: python3 -B -m unittest discover -s tests -p test_forgejo_sync.py
+      - name: Test README versions and Forgejo upstream sync
+        run: python3 -B -m unittest discover -s tests
 
       - name: Test Forgejo
         run: bash charts/forgejo/tests/template_test.sh
