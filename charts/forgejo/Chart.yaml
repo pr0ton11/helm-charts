@@ -2,7 +2,7 @@ apiVersion: v2
 name: forgejo
 description: Forgejo with independently managed stable application updates
 type: application
-version: 0.1.5
+version: 0.1.6
 # renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo
 appVersion: 17.0.5
 home: https://forgejo.org/
@@ -13,8 +13,8 @@ sources:
   - https://codeberg.org/forgejo/forgejo
 annotations:
   artifacthub.io/license: MIT
-  helm-charts.pr0ton11/upstream-chart-version: 17.3.3
-  helm-charts.pr0ton11/upstream-chart-digest: sha256:420f4ece79befff4c7b58afff86eda5632eede333a583571f274ddad409c6eb8
+  helm-charts.pr0ton11/upstream-chart-version: 17.3.5
+  helm-charts.pr0ton11/upstream-chart-digest: sha256:14f3dbbda6c1a810a0f6245d75f16f8339dbc689e6988f904ec0868842bd133b
 dependencies:
 - name: common
   repository: oci://ghcr.io/visualon/bitnamicharts

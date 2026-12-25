@@ -1,6 +1,9 @@
 # Default values for gitea.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
+## @param carbonTheme Install the Carbon templates and use carbon-auto on Forgejo 17
+carbonTheme: false
+
 ## @section Global
 #
 ## @param global.imageRegistry global image registry override

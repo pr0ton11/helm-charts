@@ -41,4 +41,19 @@ cp -R "$chart" "$test_dir/chart"
 sed -i 's/^appVersion: .*/appVersion: 99.0.1/' "$test_dir/chart/Chart.yaml"
 helm template forgejo "$test_dir/chart" -f "$fixture" > "$test_dir/updated.yaml"
 test "$(grep -Fc 'image: "code.forgejo.org/forgejo/forgejo:99.0.1-rootless"' "$test_dir/updated.yaml")" -eq 4
+
+if grep -q carbon "$test_dir/default.yaml"; then
+  echo 'Carbon must be opt-in' >&2
+  exit 1
+fi
+helm template forgejo "$chart" -f "$fixture" --set carbonTheme=true > "$test_dir/carbon.yaml"
+grep -Fq 'name: install-carbon' "$test_dir/carbon.yaml"
+grep -Fq 'DEFAULT_THEME=carbon-auto' "$test_dir/carbon.yaml"
+for path in public templates conf/app.ini; do
+  grep -Fq "mountPath: /data/gitea/$path" "$test_dir/carbon.yaml"
+done
+if helm template forgejo "$chart" -f "$fixture" --set carbonTheme=true,image.tag=18.0.0 > /dev/null 2>&1; then
+  echo 'Carbon templates require Forgejo 17' >&2
+  exit 1
+fi
 echo 'Forgejo template checks passed'

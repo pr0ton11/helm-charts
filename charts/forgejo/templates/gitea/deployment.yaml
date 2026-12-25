@@ -286,6 +286,41 @@ spec:
             {{- include "gitea.init-additional-mounts" . | nindent 12 }}
           resources:
             {{- toYaml .Values.initContainers.resources | nindent 12 }}
+        {{- if .Values.carbonTheme }}
+        {{- if not (regexMatch "^17[.]" (default .Chart.AppVersion .Values.image.tag)) }}
+        {{- fail "carbonTheme requires Forgejo 17" }}
+        {{- end }}
+        - name: install-carbon
+          image: "{{ include "gitea.image" . }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              cd /carbon
+              curl -fsSL --retry 3 --max-time 90 -o theme.tar.gz \
+                https://github.com/motangpuar/forgejo-carbon-theme/releases/download/carbon-1.0.0/forgejo-carbon-theme.tar.gz
+              echo 'a44a488f7d5e3c8abd39713f087bdf1392ac44fa5151bec158a9acfda0a6d6ff  theme.tar.gz' | sha256sum -c -
+              tar -xzof theme.tar.gz public templates
+              rm theme.tar.gz
+              # Keep theme settings out of the persistent configuration.
+              umask 077
+              cp /data/gitea/conf/app.ini app.ini
+              FORGEJO__ui__THEMES=carbon-auto,carbon-light,carbon-dark,github-auto,github-light,github-dark \
+              FORGEJO__ui__DEFAULT_THEME=carbon-auto environment-to-ini --config /carbon/app.ini
+          volumeMounts:
+            - name: carbon
+              mountPath: /carbon
+            - name: data
+              mountPath: /data
+              readOnly: true
+              {{- if .Values.persistence.subPath }}
+              subPath: {{ .Values.persistence.subPath }}
+              {{- end }}
+          securityContext:
+            {{- include "common.compatibility.renderSecurityContext" (dict "secContext" .Values.containerSecurityContext "context" $) | nindent 12 }}
+          resources:
+            {{- toYaml .Values.initContainers.resources | nindent 12 }}
+        {{- end }}
       terminationGracePeriodSeconds: {{ .Values.deployment.terminationGracePeriodSeconds }}
       containers:
         - name: {{ .Chart.Name }}
@@ -363,6 +398,14 @@ spec:
               {{- if .Values.persistence.subPath }}
               subPath: {{ .Values.persistence.subPath }}
               {{- end }}
+            {{- if .Values.carbonTheme }}
+            {{- range $path := list "public" "templates" "conf/app.ini" }}
+            - name: carbon
+              mountPath: /data/gitea/{{ $path }}
+              subPath: {{ base $path }}
+              readOnly: true
+            {{- end }}
+            {{- end }}
             {{- include "gitea.container-additional-mounts" . | nindent 12 }}
         {{- if .Values.extraContainers }}
         {{- toYaml .Values.extraContainers | nindent 8 }}
@@ -395,6 +438,10 @@ spec:
         {{- toYaml .Values.dnsConfig | nindent 8 }}
     {{- end }}
       volumes:
+        {{- if .Values.carbonTheme }}
+        - name: carbon
+          emptyDir: {}
+        {{- end }}
         - name: init
           secret:
             secretName: {{ include "gitea.fullname" . }}-init
