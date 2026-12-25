@@ -4,6 +4,10 @@
   "type": "object",
   "additionalProperties": true,
   "properties": {
+    "carbonTheme": {
+      "type": "boolean",
+      "default": false
+    },
     "global": {
       "type": "object",
       "additionalProperties": true,

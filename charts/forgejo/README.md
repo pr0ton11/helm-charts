@@ -20,6 +20,16 @@ For an existing release, follow the [migration procedure](docs/migration.md).
 Keep its release name, namespace, storage claim, and configuration.
 Do not uninstall the existing release.
 
+## Carbon theme
+
+Set `carbonTheme: true` on Forgejo 17 to install [Carbon 1.0.0](https://github.com/motangpuar/forgejo-carbon-theme/releases/tag/carbon-1.0.0).
+Each new pod needs HTTPS access to GitHub release assets. The init container checks the archive SHA-256 before extraction.
+The templates change the layout for everyone. The default is `carbon-auto`.
+Existing users can choose Carbon in **Settings → Appearance**.
+
+While enabled, the pod mounts its own `public`, `templates` and `conf/app.ini` over the original files.
+Keep configuration changes in Helm values. Set `carbonTheme: false` (the default) to restore the original files before a major upgrade.
+
 ## Application updates
 
 `Chart.yaml` contains the default application version in `appVersion`.

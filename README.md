@@ -8,7 +8,7 @@ Personal Helm chart repository for self-hosted applications with independently m
 | --- | --- | --- |
 | [`blocky`](charts/blocky/README.md) | `v0.38.0` <!-- renovate: datasource=docker depName=spx01/blocky versioning=semver --> | DNS filtering with DNSSEC, DoH, and persistent query logs. |
 | `paperless-ngx` | `3.6.2` <!-- renovate: datasource=docker depName=ghcr.io/paperless-ngx/paperless-ngx versioning=semver --> | Based on `gabe565/charts` `paperless-ngx` and kept values-compatible for existing deployments. |
-| [`forgejo`](charts/forgejo/README.md) | `17.0.5` <!-- renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo versioning=semver --> | Based on upstream chart `17.3.2`, with stable application updates independent of its LTS default. |
+| [`forgejo`](charts/forgejo/README.md) | `17.0.5` <!-- renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo versioning=semver --> | Based on upstream chart `17.3.5`, with stable application updates independent of its LTS default. |
 | `stalwart` | `v1.3.1` <!-- renovate: datasource=docker depName=stalwartlabs/stalwart --> | Based on `kgrubb/stalwart-helm-chart` and kept values-compatible for existing deployments. |
 
 ### Deprecated
